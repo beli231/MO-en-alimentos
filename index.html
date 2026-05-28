@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioinsumos Microbiológicos en Alimentos · Argentina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --dark:    #1B3A2D;
+      --mid:     #2E6B4F;
+      --light:   #4A9B6F;
+      --accent:  #C8A84B;
+      --cream:   #F4F1E8;
+      --white:   #FFFFFF;
+      --gray:    #6B7280;
+      --border:  #D9D4C4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2E6B4F55 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 40%;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #C8A84B22 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--white);
+      max-width: 820px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 300;
+      color: #A8C4B4;
+      margin-top: 28px;
+      max-width: 500px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-mos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-mo-tag {
+      border: 1px solid #4A9B6F66;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-style: italic;
+      color: #A8C4B4;
+      background: #2E6B4F22;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #4A9B6F;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--light);
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      border-bottom: 1px solid #2E6B4F44;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 60px;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #A8C4B4;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTION LAYOUT ──────────────────────────────────── */
+    section {
+      padding: 100px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 60px;
+    }
+
+    /* ── FICHA CARDS ─────────────────────────────────────── */
+    .ficha-section { background: var(--cream); }
+
+    .ficha-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 40px 48px 32px;
+      position: relative;
+    }
+
+    .ficha-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.12;
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: var(--white);
+    }
+
+    .ficha-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    .ficha-mo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .ficha-product {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .ficha-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(27,58,45,0.15);
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .ficha-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ficha-card.yogur  .ficha-header { background: #2E6B4F; }
+    .ficha-card.vino   .ficha-header { background: #3D8A63; }
+    .ficha-card.queso  .ficha-header { background: #7A6535; }
+
+    .ficha-card.yogur  .field-label { color: #2E6B4F; }
+    .ficha-card.vino   .field-label { color: #3D8A63; }
+    .ficha-card.queso  .field-label { color: #7A6535; }
+
+    .ficha-card.yogur  .ficha-accent { background: #2E6B4F; }
+    .ficha-card.vino   .ficha-accent { background: #3D8A63; }
+    .ficha-card.queso  .ficha-accent { background: var(--accent); }
+
+    .ficha-fields {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background-color: var(--border);
+    }
+
+    .field {
+      background: var(--white);
+      padding: 24px 28px;
+      position: relative;
+    }
+
+    .field-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .field-value {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #374151;
+    }
+
+    .ficha-accent {
+      height: 4px;
+      width: 100%;
+    }
+
+    /* ── COMPARATIVA ─────────────────────────────────────── */
+    .comparativa-section {
+      background: var(--dark);
+    }
+
+    .comparativa-section .section-title { color: var(--white); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #2E6B4F55;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      padding: 20px 24px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      background: #162E23;
+      color: #A8C4B4;
+    }
+
+    thead th:first-child { color: var(--cream); }
+    thead th:nth-child(2) { color: #6BBF92; }
+    thead th:nth-child(3) { color: #7DD4A8; }
+    thead th:nth-child(4) { color: var(--accent); }
+
+    tbody tr {
+      border-top: 1px solid #2E6B4F33;
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover { background: #2E6B4F22; }
+
+    tbody td {
+      padding: 18px 24px;
+      color: #D1FAE5;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody td:first-child {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: #111F18;
+      padding: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .footer-sources {
+      font-size: 12px;
+      color: #4A9B6F;
+      line-height: 1.8;
+    }
+
+    .footer-sources a {
+      color: #4A9B6F;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-sources a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* ── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav, section, .hero, footer { padding-left: 24px; padding-right: 24px; }
+      .hero { padding-top: 100px; }
+      .nav-links { display: none; }
+      .ficha-fields { grid-template-columns: 1fr; }
+      .ficha-header { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Bioinsumos · ARG</span>
+  <ul class="nav-links">
+    <li><a href="#fichas">Fichas</a></li>
+    <li><a href="#comparativa">Comparativa</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">Microbiología de Alimentos · Argentina</p>
+  <h1 class="hero-title">Bioinsumos<br /><em>Microbiológicos</em><br />en Alimentos</h1>
+  <p class="hero-subtitle">Tres microorganismos utilizados en la producción alimentaria argentina: yogur, vino y queso Emmental.</p>
+  <div class="hero-mos">
+    <span class="hero-mo-tag">Lactobacillus delbrueckii subsp. bulgaricus</span>
+    <span class="hero-mo-tag">Saccharomyces cerevisiae</span>
+    <span class="hero-mo-tag">Propionibacterium freudenreichii</span>
+  </div>
+  <span class="hero-scroll">Scroll para ver fichas</span>
+</section>
+
+<!-- FICHAS -->
+<section id="fichas" class="ficha-section">
+  <p class="section-label">Trabajo Práctico</p>
+  <h2 class="section-title">Fichas de<br />Microorganismos</h2>
+
+  <!-- FICHA 1: Yogur -->
+  <div class="ficha-card yogur">
+    <div class="ficha-accent"></div>
+    <div class="ficha-header">
+      <div>
+        <div class="ficha-emoji">🥛</div>
+      </div>
+      <div>
+        <div class="ficha-mo">Lactobacillus delbrueckii subsp. bulgaricus</div>
+        <div class="ficha-product">Yogur · Argentina</div>
+      </div>
+      <div class="ficha-num">01</div>
+    </div>
+    <div class="ficha-fields">
+      <div class="field">
+        <div class="field-label">Tipo de bioinsumo</div>
+        <div class="field-value">Cultivo iniciador (starter láctico)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Composición biológica</div>
+        <div class="field-value">Bacteria ácido-láctica, Gram positiva. Cultivo protosimbiótico con <em>Streptococcus thermophilus</em></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Microorganismo utilizado</div>
+        <div class="field-value"><em>Lactobacillus delbrueckii</em> subsp. <em>bulgaricus</em></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Destino del bioinsumo</div>
+        <div class="field-value">Leche de vaca pasteurizada — producción de yogur</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Modo de aplicación</div>
+        <div class="field-value">Inoculación directa en leche. Fermentación a 42–45 °C durante 4–6 horas</div>
+      </div>
+      <div class="field">
+        <div class="field-label">¿Se comercializa?</div>
+        <div class="field-value">Sí — Danone, La Serenísima (Argentina)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">¿Está registrado?</div>
+        <div class="field-value">Sí — ANMAT / Código Alimentario Argentino (CAA)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Tipo de formulación</div>
+        <div class="field-value">Cultivo liofilizado concentrado (polvo)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Objetivo del bioinsumo</div>
+        <div class="field-value">Acidificación, coagulación y desarrollo de sabor y textura del yogur</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resultados obtenidos</div>
+        <div class="field-value">Actividad acidificante y proteolítica en leche confirmada en ensayos UNLP (SEDICI, 2011). Viabilidad celular optimizable mediante condiciones controladas de conservación</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Consideraciones importantes</div>
+        <div class="field-value">Requiere simbiosis con <em>S. thermophilus</em>. Sensible a variaciones de temperatura. No sobrevive bien a temperatura ambiente</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Fuente</div>
+        <div class="field-value"><a href="http://sedici.unlp.edu.ar/handle/10915/2713" target="_blank" style="color:var(--mid)">SEDICI UNLP — Tesis Lactobacillus bulgaricus en fermentos para yogur</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHA 2: Vino -->
+  <div class="ficha-card vino">
+    <div class="ficha-accent"></div>
+    <div class="ficha-header">
+      <div>
+        <div class="ficha-emoji">🍷</div>
+      </div>
+      <div>
+        <div class="ficha-mo">Saccharomyces cerevisiae</div>
+        <div class="ficha-product">Vino · Mendoza, Argentina</div>
+      </div>
+      <div class="ficha-num">02</div>
+    </div>
+    <div class="ficha-fields">
+      <div class="field">
+        <div class="field-label">Tipo de bioinsumo</div>
+        <div class="field-value">Levadura fermentativa / bioinsumo enológico</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Composición biológica</div>
+        <div class="field-value">Hongo unicelular, eucariota. Produce etanol y CO₂ a partir de azúcares por fermentación anaeróbica</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Microorganismo utilizado</div>
+        <div class="field-value"><em>Saccharomyces cerevisiae</em></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Destino del bioinsumo</div>
+        <div class="field-value">Mosto de uva — industria vitivinícola (Mendoza, Argentina)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Modo de aplicación</div>
+        <div class="field-value">Inoculación en mosto al inicio de la fermentación alcohólica. Temperatura óptima 15–25 °C</div>
+      </div>
+      <div class="field">
+        <div class="field-label">¿Se comercializa?</div>
+        <div class="field-value">Sí — mercado enológico nacional e internacional</div>
+      </div>
+      <div class="field">
+        <div class="field-label">¿Está registrado?</div>
+        <div class="field-value">Sí — GRAS (FDA, EEUU); cepas autóctonas depositadas en CoMIM/INTA Mendoza bajo Protocolo Nagoya (DNRN Mendoza)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Tipo de formulación</div>
+        <div class="field-value">Levadura activa seca (polvo granulado) o en suspensión líquida</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Objetivo del bioinsumo</div>
+        <div class="field-value">Fermentación alcohólica con diferenciación aromática; resaltar caracteres del terruño regional</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resultados obtenidos</div>
+        <div class="field-value">INTA Mendoza desarrolló más de 20 cepas autóctonas con mejora comprobada en carácter organoléptico en distintos varietales y estilos de vino</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Consideraciones importantes</div>
+        <div class="field-value">Sensible a sulfitos en exceso. Temperatura y pH del mosto afectan el rendimiento. Evitar contaminación con levaduras salvajes de la bodega</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Fuente</div>
+        <div class="field-value"><a href="https://www.argentina.gob.ar/inta/levaduras-autoctonas-seleccionadas-para-la-fermentacion-de-diferentes-estilos-de-vinos" target="_blank" style="color:var(--mid)">INTA — Levaduras autóctonas seleccionadas para vinos</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHA 3: Queso -->
+  <div class="ficha-card queso">
+    <div class="ficha-accent"></div>
+    <div class="ficha-header">
+      <div>
+        <div class="ficha-emoji">🧀</div>
+      </div>
+      <div>
+        <div class="ficha-mo">Propionibacterium freudenreichii</div>
+        <div class="ficha-product">Queso Emmental · Entre Ríos / Córdoba, Argentina</div>
+      </div>
+      <div class="ficha-num">03</div>
+    </div>
+    <div class="ficha-fields">
+      <div class="field">
+        <div class="field-label">Tipo de bioinsumo</div>
+        <div class="field-value">Cultivo secundario (bacteria propiónica)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Composición biológica</div>
+        <div class="field-value">Bacteria Gram positiva, anaerobia. Produce ácido propiónico, ácido acético y CO₂ por fermentación del lactato</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Microorganismo utilizado</div>
+        <div class="field-value"><em>Propionibacterium freudenreichii</em></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Destino del bioinsumo</div>
+        <div class="field-value">Cuajada de leche — queserías tipo suizo (Entre Ríos y Córdoba, Argentina)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Modo de aplicación</div>
+        <div class="field-value">Inoculación en cuajada durante la elaboración. Maduración a 20–24 °C durante varias semanas en cámara controlada</div>
+      </div>
+      <div class="field">
+        <div class="field-label">¿Se comercializa?</div>
+        <div class="field-value">Sí — disponible como cultivo liofilizado para queserías</div>
+      </div>
+      <div class="field">
+        <div class="field-label">¿Está registrado?</div>
+        <div class="field-value">Sí — CAA (Argentina); cepas estudiadas por CERELA-CONICET, Tucumán</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Tipo de formulación</div>
+        <div class="field-value">Cultivo liofilizado (polvo)</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Objetivo del bioinsumo</div>
+        <div class="field-value">Formación de los "ojos" característicos del queso (por liberación de CO₂) y desarrollo del flavor típico suizo</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resultados obtenidos</div>
+        <div class="field-value">Alta viabilidad durante maduración (~10⁹ UFC/g). Efecto inhibidor comprobado sobre <em>S. aureus</em>, <em>L. monocytogenes</em> y <em>E. coli</em>. Evidencia de potencial probiótico</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Consideraciones importantes</div>
+        <div class="field-value">Requiere anaerobiosis estricta para su cultivo en laboratorio. Temperatura de maduración crítica para correcta formación de ojos. Compatible con cultivos iniciadores lácticos</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Fuente</div>
+        <div class="field-value"><a href="https://repository.javeriana.edu.co/handle/10554/16039" target="_blank" style="color:#7A6535">Javeriana — Viabilidad de P. freudenreichii en queso Emmenthal</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVA -->
+<section id="comparativa" class="comparativa-section">
+  <p class="section-label" style="color: var(--accent)">Resumen</p>
+  <h2 class="section-title">Comparativa</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Parámetro</th>
+          <th>L. bulgaricus</th>
+          <th>S. cerevisiae</th>
+          <th>P. freudenreichii</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Producto</td>
+          <td>Yogur</td>
+          <td>Vino</td>
+          <td>Queso Emmental</td>
+        </tr>
+        <tr>
+          <td>Región ARG</td>
+          <td>Nacional</td>
+          <td>Mendoza</td>
+          <td>Entre Ríos / Córdoba</td>
+        </tr>
+        <tr>
+          <td>Tipo MO</td>
+          <td>Bacteria (BAL)</td>
+          <td>Levadura (hongo)</td>
+          <td>Bacteria propiónica</td>
+        </tr>
+        <tr>
+          <td>Formulación</td>
+          <td>Liofilizado</td>
+          <td>Levadura seca / líquida</td>
+          <td>Liofilizado</td>
+        </tr>
+        <tr>
+          <td>Temp. aplicación</td>
+          <td>42–45 °C</td>
+          <td>15–25 °C</td>
+          <td>20–24 °C (maduración)</td>
+        </tr>
+        <tr>
+          <td>Rol principal</td>
+          <td>Acidificación / textura</td>
+          <td>Fermentación alcohólica</td>
+          <td>Ojos + flavor típico</td>
+        </tr>
+        <tr>
+          <td>Registro ARG</td>
+          <td>ANMAT / CAA</td>
+          <td>CoMIM INTA / GRAS FDA</td>
+          <td>CAA / CERELA-CONICET</td>
+        </tr>
+        <tr>
+          <td>Potencial extra</td>
+          <td>Probiótico</td>
+          <td>Diferenciación aromática</td>
+          <td>Bioprotector / probiótico</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="fuentes">
+  <div class="footer-brand">Bioinsumos · ARG</div>
+  <div class="footer-sources">
+    <strong style="color:#A8C4B4;font-size:10px;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px">Fuentes</strong>
+    <a href="http://sedici.unlp.edu.ar/handle/10915/2713" target="_blank">SEDICI UNLP — L. bulgaricus en fermentos para yogur (2011)</a>
+    <a href="https://www.argentina.gob.ar/inta/levaduras-autoctonas-seleccionadas-para-la-fermentacion-de-diferentes-estilos-de-vinos" target="_blank">INTA Mendoza — Levaduras autóctonas para vinos</a>
+    <a href="https://repository.javeriana.edu.co/handle/10554/16039" target="_blank">Javeriana — P. freudenreichii en queso Emmenthal</a>
+    <a href="https://alimentosargentinos.magyp.gob.ar/HomeAlimentos/seguridad-alimentaria-y-nutricion/fichaspdf/Ficha_49_Yogur_Un_alimento_muchos_beneficios.pdf" target="_blank">Alimentos Argentinos — Ficha técnica yogur</a>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer para animar fichas al hacer scroll
+  const cards = document.querySelectorAll('.ficha-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(c => obs.observe(c));
+</script>
+</body>
+</html>
+
